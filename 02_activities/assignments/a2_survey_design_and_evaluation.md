@@ -25,7 +25,7 @@ For the **Canadian General Social Survey on Giving, Volunteering, and Participat
 2. Sample size
 3. Target population
 4. Sampling frame
-5. Survey mode(s) 
+5. Survey mode(s)
 6. Timeline
 7. Response rate
 8. Weights
@@ -35,44 +35,177 @@ For the **Canadian General Social Survey on Giving, Volunteering, and Participat
 12. Limitations, known biases, etc
 13. Link to documentation and any additional sources used
 
-
 # Your Changes
 
 ## Part A - Survey Design: 
 
-The number of your chosen topic: `#`
+The number of your chosen topic: `#1`
 
 Describe the purpose of your survey:
-```
-write your answer here...
-```
+
+The purpose of the survey is to identify the main reasons entry- and lower-level employees are leaving the company and what factors most impact their job satisfaction (e.g., pay, workload, management, growth opportunities, culture). The results will help HR and the company prioritize specific changes to improve retention, employee experience, and department-level support strategies.
 
 Describe your target population, sampling frame, sampling units, and observational units:
-```
-write your answer here...
-```
+
+Target population: All current entry- and lower-level employees at the company (e.g., interns, junior/associate roles, entry-level support, coordinators), across all departments and locations and if possible the employees who has left in the last 3-6 months.
+
+Sampling frame:
+Current employees: the HRIS employee roster of all active employees in the entry- and lower-level job bands
+Recent leavers : HR exit records for employees who voluntarily left in the last 3–6 months in the entry- and lower-level job bands.
+
+Sampling units: Individual employees listed in the sampling frame (each eligible employee is one sampling unit).
+
+Observational units: Individual employees/respondents who complete the survey 
+
+Sampling Strategy:
+Use a stratified random sample to ensure representation across departments (since turnover varies by department). Within each department, randomly select employees proportionally (or slightly oversample small/high-turnover departments) to avoid missing important patterns. This strategy improves fairness, reduces sampling bias, and makes it easier to compare results across departments/locations.
+
 
 Your 5-10 question survey:
 ```
-1. write your question here...
-2. write your question here...
-3. write your question here...
-4. write your question here...
-5. write your question here...
-6. write your question here... (optional)
-7. write your question here... (optional)
-8. write your question here... (optional)
-9. write your question here... (optional)
-10. write your question here... (optional)
+Question 1 — Overall, how satisfied are you with your job?
+
+Scale: 1 (Very Dissatisfied) → 5 (Very Satisfied)
+
+Question 2 - How likely are you to look for a new job within the next 6 months? 
+
+( Multiple Choice)
+
+Very likely
+
+Likely
+
+Unsure
+
+Unlikely
+
+Very unlikely
+
+Question 3 —  Which factors most influence your job satisfaction? (Select up to 3)
+( Checkbox )
+
+Pay/compensation
+
+Workload or stress
+
+Work-life balance
+
+Relationship with manager
+
+Team culture
+
+Career growth opportunities
+
+Training/onboarding
+
+Recognition and feedback
+
+Role clarity
+
+Benefits
+
+Other: ______
+
+Question 4 — How supported do you feel by your direct manager?
+Scale: 1 (Not supported at all) → 5 (Very supported)
+
+Question 5 —  How manageable is your typical workload?
+
+( Multiple Choice )
+Very manageable
+
+Manageable
+
+Sometimes too heavy
+
+Often too heavy
+
+Question 6 — Do you believe you have opportunities for career growth at this company?
+
+(Multiple Choice) 
+
+Yes, definitely
+
+Maybe
+
+Not really
+
+No
+
+Unsure
+
+Question 7 - What is the ONE change the company could make that would most improve your experience and make you more likely to stay?
+
+Open-ended questions generate the strongest insights for HR.
+
 ```
 
 ## Part B - Survey Evaluation:
 
 Identify and describe survey features:
 
-```
-write your answer here
-```
+1. Sample type: 
+   - Probability sample, cross-sectional design with stratified probability sampling (stratified at the province/CMA level)
+   This resulted in 27 strata in all.
+   - Includes a “rejective sampling” + sub-sampling approach to manage the high prevalence of non-volunteers (volunteers get the long interview; non-volunteers are split into long vs short interview groups).
+
+2. Sample size: A field sample of approximatively 50,000 units was used. Among them, about 40,000 invitation letters to the electronic questionnaire were sent to selected households across Canada.
+
+3. Target Population: All persons 15 years of age and older living in the ten provinces of Canada. It excludes full-time (residing for more than six months) residents of institutions.
+
+4. Sampling frame: A frame that combines landline and cellular telephone numbers from the Census and various administrative sources with Statistics Canada's dwelling frame. Records on the frame are groups of one or several telephone numbers associated with the same address (or single telephone number in the case a link between a telephone number and an address could not be established). This sampling frame is used to obtain a better coverage of households with a telephone number.
+
+5. Survey mode(s) : Mixed-mode:
+
+  - CATI (computer-assisted telephone interviewing)
+  - Self-completed electronic questionnaire (online)
+  The respondents has the choice between French and English. The average time to complete the survey is estimated at 44 minutes.
+
+6. Timeline:  2018-09-04 to 2018-12-28
+7. Response rate: 41.9%
+8. Weights:
+
+Person-level weight on microdata file: WGHT_PER (basic person weight).
+Bootstrap weights are also provided for design-based variance estimation (bootstrap used for sampling variability).
+Weight adjustments include:
+
+- adjustments related to the “rejective sampling” approach for some non-volunteers
+
+- adjustments to match independent population totals (age-sex groups by province)
+
+
+9. Data processing
+
+- Processing used the SSPE generalized processing steps environment.
+- Automatic + manual edits at macro/micro levels (family/consistency/flow edits). 
+- In-interview checks: CATI had valid ranges, built-in edits, and enforced questionnaire flow, allowing many issues to be resolved during the interview
+
+10. Cleaning, imputation, etc
+
+- Donor imputation (nearest-neighbour style via a score function) is the main method; mean imputation used when donor imputation can’t be used.
+- Imputation in nine steps (including formal/informal volunteering variables, donation file variables, solicitation methods).
+- Income in 2018: personal income questions were not asked; instead, income was obtained via linkage to tax data (T1/T1FF/T4) for those who did not object; missing income was imputed.
+11. Sources of error
+
+StatsCan explicitly notes both sampling and non-sampling error.
+Key non-sampling error sources highlighted:
+- Coverage error: households without telephones (or not covered by the frame) are excluded from the surveyed population; results may be biased if excluded households differ.
+- Non-response: non-response at both household and individual stages; weights are adjusted for non-response; additional modelling used administrative characteristics (e.g., income/household composition) to adjust nonresponse in 2018.
+- Response/processing errors are acknowledged generally; QA included time-trend checks, cross-tabs, and comparisons with other sources.
+
+12. Limitations, known biases, etc
+- Telephone-frame coverage limitations (e.g., households without phones) may introduce bias, though StatsCan notes exclusions are “small” and thus expected biases are generally small.
+- Mixed-mode (phone + online) can create mode effects in general survey practice (answers can differ by mode); StatsCan discusses mode effects in methodological materials (not specific estimates for GVP, but relevant as a limitation to mention carefully).
+- The 2018 cycle includes questionnaire updates and a transition to online reporting, which can affect comparability to prior cycles depending on the measure.
+
+13. Link to documentation and any additional sources used
+
+https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&Id=796234
+https://www150.statcan.gc.ca/n1/en/catalogue/45250011
+https://www150.statcan.gc.ca/n1/en/catalogue/452500112021001
+https://www150.statcan.gc.ca/n1/daily-quotidien/210126/dq210126h-eng.htm
+https://www150.statcan.gc.ca/n1/pub/89f0115x/89f0115x2019001-eng.pdf
+
 
 ## Rubric
 
